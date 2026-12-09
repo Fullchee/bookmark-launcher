@@ -3,14 +3,27 @@
   "name": "Bookmark Launcher",
   "version": "0.1.0",
   "description": "Fuzzy-search your bookmarks from the keyboard and open one in the current or a new tab.",
-  "permissions": ["bookmarks", "storage"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "bookmarks",
+    "storage"
+  ],
   "background": {
     "service_worker": "background.js",
     "type": "module"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Search bookmarks"
+    "default_title": "Search bookmarks",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
   },
   "commands": {
     "_execute_action": {

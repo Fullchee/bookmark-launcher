@@ -1,0 +1,86 @@
+# Chrome Web Store listing: Bookmark Launcher
+
+Last updated: 2026-12-08
+
+Copy each answer into the matching field of the [Developer Dashboard](https://chrome.google.com/webstore/devconsole).
+
+## Package
+
+Run `scripts/package.sh`. It writes `dist/bookmark-launcher-v<version>.zip`. Bump `version` in `manifest.json` before each new upload.
+
+## Store listing tab
+
+| Field | Answer |
+| --- | --- |
+| Name | Bookmark Launcher |
+| Short description | Fuzzy-search your bookmarks from the keyboard and open one in the current or a new tab. |
+| Category | Productivity |
+| Language | English |
+| Store icon | `icons/icon-128.png` |
+| Screenshot | `store/screenshot-1.png` (1280×800) |
+| Homepage URL | https://github.com/Fullchee/browser-bookmarks |
+| Support URL | https://github.com/Fullchee/browser-bookmarks/issues |
+
+Detailed description (plain text, the store ignores Markdown):
+
+```text
+Open any bookmark in a few keystrokes, without touching the mouse.
+
+Press Cmd+8 (Ctrl+8 on Windows and Linux), type a few letters of the bookmark's name, address or folder, and press Enter. The bookmark opens in your current tab. Press Shift+Enter to open it in a new tab instead.
+
+Features:
+Searches only your bookmarks, so history and search suggestions never get in the way.
+Fuzzy matching: "gh pr" finds "GitHub Pull Requests".
+Learns from you: the bookmarks you open most often and most recently rise to the top.
+Opens instantly. With an empty search box, Enter reopens your most-used bookmark.
+Arrow keys or Ctrl+N and Ctrl+P move the selection.
+
+How to use it:
+1. Press Cmd+8 (Ctrl+8 on Windows and Linux).
+2. Type part of a bookmark's name, address or folder.
+3. Press Enter to open it here, or Shift+Enter to open it in a new tab.
+To change the shortcut, open chrome://extensions/shortcuts.
+
+Privacy:
+Bookmark Launcher sends no data anywhere. It makes no network requests and has no analytics. Your bookmarks and your usage counts stay on your device.
+
+Support:
+Report problems at https://github.com/Fullchee/browser-bookmarks/issues
+```
+
+## Privacy practices tab
+
+| Field | Answer |
+| --- | --- |
+| Single purpose | Search your bookmarks by keyboard and open one in the current tab or a new tab. |
+| `bookmarks` justification | Reads the titles, addresses and folder names of the user's bookmarks so the user can search them and open the result. The extension never changes or deletes bookmarks. |
+| `storage` justification | Saves a copy of the bookmark list so the search box opens instantly. Saves how often the user opened each bookmark so frequent bookmarks rank first. All data stays in local storage on the device. |
+| Remote code | No, I am not using remote code. |
+| Privacy policy URL | https://fullchee.github.io/browser-bookmarks/privacy-policy |
+
+Data usage: leave every data-type box unchecked. The extension keeps all data on the device and transmits nothing, so it collects none of the listed types.
+
+Check all three certifications:
+
+- I do not sell or transfer user data to third parties, outside of the approved use cases.
+- I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
+- I do not use or transfer user data to determine creditworthiness or for lending purposes.
+
+## Distribution tab
+
+| Field | Answer |
+| --- | --- |
+| Visibility | Public |
+| Regions | All regions |
+
+## Account tab (you fill these)
+
+- Publisher name
+- Contact email, which Google uses for policy and takedown notices
+- The confirmation link that Google emails to the contact address
+
+## Version history
+
+| Version | Date | Changes | Status |
+| --- | --- | --- | --- |
+| 0.1.0 | 2026-12-08 | First release | Draft |
