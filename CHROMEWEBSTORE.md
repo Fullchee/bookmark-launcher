@@ -18,8 +18,8 @@ Run `scripts/package.sh`. It writes `dist/bookmark-launcher-v<version>.zip`. Bum
 | Language | English |
 | Store icon | `icons/icon-128.png` |
 | Screenshot | `store/screenshot-1.png` (1280×800) |
-| Homepage URL | https://github.com/Fullchee/browser-bookmarks |
-| Support URL | https://github.com/Fullchee/browser-bookmarks/issues |
+| Homepage URL | https://github.com/Fullchee/bookmark-launcher |
+| Support URL | https://github.com/Fullchee/bookmark-launcher/issues |
 
 Detailed description (plain text, the store ignores Markdown):
 
@@ -45,7 +45,7 @@ Privacy:
 Bookmark Launcher sends no data anywhere. It makes no network requests and has no analytics. Your bookmarks and your usage counts stay on your device.
 
 Support:
-Report problems at https://github.com/Fullchee/browser-bookmarks/issues
+Report problems at https://github.com/Fullchee/bookmark-launcher/issues
 ```
 
 ## Privacy practices tab
@@ -56,7 +56,7 @@ Report problems at https://github.com/Fullchee/browser-bookmarks/issues
 | `bookmarks` justification | Reads the titles, addresses and folder names of the user's bookmarks so the user can search them and open the result. The extension never changes or deletes bookmarks. |
 | `storage` justification | Saves a copy of the bookmark list so the search box opens instantly. Saves how often the user opened each bookmark so frequent bookmarks rank first. All data stays in local storage on the device. |
 | Remote code | No, I am not using remote code. |
-| Privacy policy URL | https://fullchee.github.io/browser-bookmarks/privacy-policy |
+| Privacy policy URL | https://fullchee.github.io/bookmark-launcher/privacy-policy |
 
 Data usage: leave every data-type box unchecked. The extension keeps all data on the device and transmits nothing, so it collects none of the listed types.
 

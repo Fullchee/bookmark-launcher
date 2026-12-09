@@ -27,4 +27,4 @@ Remove the extension from Chrome. Chrome then deletes all the data that the exte
 
 ## Contact
 
-If you have a question, open an issue at <https://github.com/Fullchee/browser-bookmarks/issues>.
+If you have a question, open an issue at <https://github.com/Fullchee/bookmark-launcher/issues>.
