@@ -6,7 +6,9 @@ A Chrome extension that opens a bookmark from the keyboard. Press Cmd+8, type a 
 
 I like [Yami Launcher](https://github.com/mguellsegarra/yami-launcher) a lot. But I want to search my bookmarks from a New Tab page, and Yami Launcher does not support that by design.
 
-I also used Bookmarks Quick Search. It is slow sometimes, and it opens a bookmark only in a new tab, never in the current tab.
+I also used [Bookmarks Quick Search][bqs]. It is slow sometimes, and it opens a bookmark only in a new tab, never in the current tab.
+
+[bqs]: https://chromewebstore.google.com/detail/bookmarks-quick-search/lniofgaicnjjdfinpnkhmlpmnhacnkca
 
 ## Keys
 
