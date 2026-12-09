@@ -8,5 +8,5 @@ output="dist/bookmark-launcher-v${version}.zip"
 
 mkdir -p dist
 rm -f "$output"
-zip -qr "$output" manifest.json background.js popup.html popup.css popup.js lib icons -x '*.DS_Store'
+zip -qr "$output" manifest.json background.js popup.html popup.css popup.js options.html options.css options.js lib icons -x '*.DS_Store'
 echo "$output"

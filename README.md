@@ -30,7 +30,13 @@ Bookmarklets (`javascript:` bookmarks) do not appear, because Chrome does not le
 2. Turn on Developer mode.
 3. Click Load unpacked, then select this folder.
 
-If Cmd+8 does not open the search box, open `chrome://extensions/shortcuts` and set the shortcut for Bookmark Launcher.
+## Change the shortcut
+
+1. Right-click the Bookmark Launcher icon, then click Options.
+2. Click Change shortcut.
+3. Set the shortcut for Bookmark Launcher.
+
+The options page shows the current shortcut. If Cmd+8 does not open the search box, another extension probably uses it. Set a different shortcut.
 
 ## Test
 

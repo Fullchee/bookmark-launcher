@@ -39,7 +39,7 @@ How to use it:
 1. Press Cmd+8 (Ctrl+8 on Windows and Linux).
 2. Type part of a bookmark's name, address or folder.
 3. Press Enter to open it here, or Shift+Enter to open it in a new tab.
-To change the shortcut, open chrome://extensions/shortcuts.
+To change the shortcut, right-click the extension icon, click Options, then click Change shortcut.
 
 Privacy:
 Bookmark Launcher sends no data anywhere. It makes no network requests and has no analytics. Your bookmarks and your usage counts stay on your device.
