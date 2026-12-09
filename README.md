@@ -1,0 +1,31 @@
+# Bookmark Launcher
+
+A Chrome extension that opens a bookmark from the keyboard. Press Cmd+8, type a few letters, then press Enter.
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| Cmd+8 | Open the search box |
+| Enter | Open the selected bookmark in the current tab |
+| Shift+Enter | Open the selected bookmark in a new tab |
+| Up, Down, Ctrl+P, Ctrl+N | Move the selection |
+| Esc | Close the search box |
+
+The search matches the title, the URL and the folder name. Bookmarks that you open often and recently rank higher. With an empty search box, Enter opens your most-used bookmark.
+
+Bookmarklets (`javascript:` bookmarks) do not appear, because Chrome does not let extensions run them.
+
+## Install
+
+1. Open `chrome://extensions`.
+2. Turn on Developer mode.
+3. Click Load unpacked, then select this folder.
+
+If Cmd+8 does not open the search box, open `chrome://extensions/shortcuts` and set the shortcut for Bookmark Launcher.
+
+## Test
+
+```sh
+bun test
+```

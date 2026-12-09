@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Launcher",
+  "version": "0.1.0",
+  "description": "Fuzzy-search your bookmarks from the keyboard and open one in the current or a new tab.",
+  "permissions": ["bookmarks", "storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Search bookmarks"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+8",
+        "mac": "Command+8"
+      },
+      "description": "Open bookmark search"
+    }
+  }
+}
