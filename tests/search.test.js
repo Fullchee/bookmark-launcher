@@ -50,11 +50,12 @@ describe("rank", () => {
     expect(titles(bookmarks, "gh pr")).toEqual(["GitHub Pull Requests"]);
   });
 
-  test.each([
-    { field: "folder", query: "work", title: "Standup notes" },
-    { field: "url", query: "garden.example", title: "Gardening tips" },
-  ])("matches the $field", ({ query, title }) => {
-    expect(titles(bookmarks, query)).toEqual([title]);
+  test("matches the url", () => {
+    expect(titles(bookmarks, "garden.example")).toEqual(["Gardening tips"]);
+  });
+
+  test("does not match the folder name", () => {
+    expect(titles(bookmarks, "work")).toEqual([]);
   });
 
   test("puts a frequently picked bookmark first for a one-letter query", () => {
@@ -91,7 +92,7 @@ describe("frecency", () => {
 });
 
 describe("flattenBookmarks", () => {
-  test("records the folder path and skips bookmarklets", () => {
+  test("finds bookmarks inside folders and skips bookmarklets", () => {
     const bookmarks = bookmarksFrom(
       folderNode("Bookmarks bar", [
         folderNode("Dev", [bookmarkNode({ id: "1", title: "MDN", url: "https://developer.mozilla.org/" })]),
@@ -99,7 +100,11 @@ describe("flattenBookmarks", () => {
       ]),
     );
     expect(bookmarks).toHaveLength(1);
-    expect(bookmarks[0].folder).toBe("Bookmarks bar / Dev");
     expect(bookmarks[0].displayUrl).toBe("developer.mozilla.org");
+  });
+
+  test("hides the scheme and www in the display URL", () => {
+    const bookmarks = bookmarksFrom(bookmarkNode({ id: "1", title: "Example", url: "https://www.example.com/docs/" }));
+    expect(bookmarks[0].displayUrl).toBe("example.com/docs");
   });
 });
