@@ -10,7 +10,7 @@ Bookmark Launcher does not collect, send or sell any data. Everything it uses st
 
 ## What the extension reads
 
-The extension reads your Chrome bookmarks so that you can search them. It reads only the bookmark titles, addresses and folder names.
+The extension reads your Chrome bookmarks so that you can search them. It reads only the bookmark titles and addresses.
 
 ## What the extension stores
 

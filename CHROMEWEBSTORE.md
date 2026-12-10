@@ -26,7 +26,7 @@ Detailed description (plain text, the store ignores Markdown):
 ```text
 Open any bookmark in a few keystrokes, without touching the mouse.
 
-Press Cmd+8 (Ctrl+8 on Windows and Linux), type a few letters of the bookmark's name, address or folder, and press Enter. The bookmark opens in your current tab. Press Shift+Enter to open it in a new tab instead.
+Press Cmd+Shift+K (Ctrl+Shift+K on Windows and Linux), type a few letters of the bookmark's name or address, and press Enter. The bookmark opens in your current tab. Press Shift+Enter to open it in a new tab instead.
 
 Features:
 Searches only your bookmarks, so history and search suggestions never get in the way.
@@ -36,8 +36,8 @@ Opens instantly. With an empty search box, Enter reopens your most-used bookmark
 Arrow keys or Ctrl+N and Ctrl+P move the selection.
 
 How to use it:
-1. Press Cmd+8 (Ctrl+8 on Windows and Linux).
-2. Type part of a bookmark's name, address or folder.
+1. Press Cmd+Shift+K (Ctrl+Shift+K on Windows and Linux).
+2. Type part of a bookmark's name or address.
 3. Press Enter to open it here, or Shift+Enter to open it in a new tab.
 To change the shortcut, right-click the extension icon, click Options, then click Change shortcut.
 
@@ -53,7 +53,7 @@ Report problems at https://github.com/Fullchee/bookmark-launcher/issues
 | Field | Answer |
 | --- | --- |
 | Single purpose | Search your bookmarks by keyboard and open one in the current tab or a new tab. |
-| `bookmarks` justification | Reads the titles, addresses and folder names of the user's bookmarks so the user can search them and open the result. The extension never changes or deletes bookmarks. |
+| `bookmarks` justification | Reads the titles and addresses of the user's bookmarks so the user can search them and open the result. The extension never changes or deletes bookmarks. |
 | `storage` justification | Saves a copy of the bookmark list so the search box opens instantly. Saves how often the user opened each bookmark so frequent bookmarks rank first. All data stays in local storage on the device. |
 | Remote code | No, I am not using remote code. |
 | Privacy policy URL | https://fullchee.github.io/bookmark-launcher/privacy-policy |
