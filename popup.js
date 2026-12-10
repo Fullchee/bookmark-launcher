@@ -70,7 +70,7 @@ queryInput.addEventListener("keydown", (event) => {
     select((selected + (isDown ? 1 : -1) + results.length) % results.length);
   } else if (event.key === "Enter" && results[selected]) {
     event.preventDefault();
-    open(results[selected], event.shiftKey);
+    open(results[selected], event.shiftKey || event.metaKey || event.ctrlKey);
   }
 });
 

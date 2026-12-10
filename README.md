@@ -16,7 +16,7 @@ I also used [Bookmarks Quick Search][bqs]. It is slow sometimes, and it opens a 
 | --- | --- |
 | Cmd+Shift+K | Open the search box |
 | Enter | Open the selected bookmark in the current tab |
-| Shift+Enter | Open the selected bookmark in a new tab |
+| Shift+Enter or Cmd+Enter | Open the selected bookmark in a new tab |
 | Up, Down, Ctrl+P, Ctrl+N | Move the selection |
 | Esc | Close the search box |
 
