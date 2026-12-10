@@ -39,9 +39,7 @@ function render() {
     title.textContent = bookmark.title;
     const meta = document.createElement("div");
     meta.className = "meta";
-    meta.textContent = bookmark.folder
-      ? `${bookmark.folder} · ${bookmark.displayUrl}`
-      : bookmark.displayUrl;
+    meta.textContent = bookmark.displayUrl;
     row.append(title, meta);
     rows.append(row);
   });

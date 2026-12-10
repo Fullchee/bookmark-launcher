@@ -102,4 +102,9 @@ describe("flattenBookmarks", () => {
     expect(bookmarks[0].folder).toBe("Bookmarks bar / Dev");
     expect(bookmarks[0].displayUrl).toBe("developer.mozilla.org");
   });
+
+  test("hides the scheme and www in the display URL", () => {
+    const bookmarks = bookmarksFrom(bookmarkNode({ id: "1", title: "Example", url: "https://www.example.com/docs/" }));
+    expect(bookmarks[0].displayUrl).toBe("example.com/docs");
+  });
 });
