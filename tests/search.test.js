@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { flattenBookmarks } from "../lib/bookmark-index.js";
+import { keyAction, opensInNewTab } from "../lib/keys.js";
+import { createOpener } from "../lib/open-bookmark.js";
 import { frecency, fuzzyScore, rank, recordPick } from "../lib/search.js";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -103,8 +105,85 @@ describe("flattenBookmarks", () => {
     expect(bookmarks[0].displayUrl).toBe("developer.mozilla.org");
   });
 
+  test("does not match short queries against a data: URL's base64 payload", () => {
+    const payload = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==".repeat(20);
+    const bookmarks = bookmarksFrom(bookmarkNode({ id: "1", title: "Image", url: `data:image/png;base64,${payload}` }));
+    expect(bookmarks[0].displayUrl).toBe("data:image/png;base64");
+    expect(titles(bookmarks, "gh")).toEqual([]);
+    expect(titles(bookmarks, "api")).toEqual([]);
+  });
+
+  test("matches text deep inside a long http URL", () => {
+    const bookmarks = bookmarksFrom(
+      bookmarkNode({ id: "1", title: "Doc", url: `https://docs.example.com/${"a".repeat(300)}?q=zqx` }),
+    );
+    expect(titles(bookmarks, "zqx")).toEqual(["Doc"]);
+  });
+
   test("hides the scheme and www in the display URL", () => {
     const bookmarks = bookmarksFrom(bookmarkNode({ id: "1", title: "Example", url: "https://www.example.com/docs/" }));
     expect(bookmarks[0].displayUrl).toBe("example.com/docs");
+  });
+});
+
+describe("createOpener", () => {
+  function fakeChrome({ navigate = async () => {} } = {}) {
+    const calls = { created: [], updated: [], closed: 0 };
+    const opener = createOpener({
+      tabs: {
+        create: async (tab) => calls.created.push(tab.url),
+        update: async (tab) => {
+          calls.updated.push(tab.url);
+          await navigate();
+        },
+      },
+      storage: { set: async () => {} },
+      close: () => calls.closed++,
+    });
+    return { calls, opener };
+  }
+
+  const bookmark = { url: "https://example.com/" };
+
+  test("opens one tab when called twice before the popup closes", async () => {
+    const { calls, opener } = fakeChrome();
+    await Promise.all([
+      opener({ bookmark, inNewTab: true, picks: {} }),
+      opener({ bookmark, inNewTab: true, picks: {} }),
+    ]);
+    expect(calls.created).toEqual(["https://example.com/"]);
+  });
+
+  test("closes the popup even when navigation fails", async () => {
+    const { calls, opener } = fakeChrome({ navigate: () => Promise.reject(new Error("blocked")) });
+    await opener({ bookmark, inNewTab: false, picks: {} });
+    expect(calls.closed).toBe(1);
+  });
+});
+
+describe("keyAction", () => {
+  const key = (key, extra = {}) => keyAction({ key, ctrlKey: false, isComposing: false, ...extra });
+
+  test("leaves Enter to the IME while it is composing", () => {
+    expect(key("Enter", { isComposing: true })).toBeNull();
+  });
+
+  test("moves down with Ctrl+N when Caps Lock is on", () => {
+    expect(key("N", { ctrlKey: true })).toBe("down");
+  });
+
+  test("opens on Enter and leaves letters to the input", () => {
+    expect(key("Enter")).toBe("open");
+    expect(key("n")).toBeNull();
+  });
+});
+
+describe("opensInNewTab", () => {
+  test("opens a middle click in a new tab", () => {
+    expect(opensInNewTab({ button: 1, shiftKey: false, metaKey: false, ctrlKey: false })).toBe(true);
+  });
+
+  test("opens a plain left click in the current tab", () => {
+    expect(opensInNewTab({ button: 0, shiftKey: false, metaKey: false, ctrlKey: false })).toBe(false);
   });
 });

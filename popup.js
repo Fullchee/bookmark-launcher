@@ -1,15 +1,15 @@
-import { rebuildIndex } from "/lib/bookmark-index.js";
-import { rank, recordPick } from "/lib/search.js";
+import { flattenBookmarks } from "/lib/bookmark-index.js";
+import { keyAction, opensInNewTab } from "/lib/keys.js";
+import { createOpener } from "/lib/open-bookmark.js";
+import { rank } from "/lib/search.js";
 
 const RESULT_LIMIT = 50;
 
 const queryInput = document.getElementById("query");
 const resultList = document.getElementById("results");
 
-const stored = await chrome.storage.local.get(["bookmarks", "picks"]);
-const bookmarks = stored.bookmarks ?? (await rebuildIndex());
-const picks = stored.picks ?? {};
-
+let bookmarks = [];
+let picks = {};
 let results = [];
 let selected = 0;
 
@@ -48,36 +48,48 @@ function render() {
   select(0);
 }
 
-async function open(bookmark, inNewTab) {
-  const now = Date.now();
-  await Promise.all([
-    chrome.storage.local.set({ picks: recordPick(picks, bookmark.url, now) }),
-    inNewTab
-      ? chrome.tabs.create({ url: bookmark.url })
-      : chrome.tabs.update({ url: bookmark.url }),
-  ]);
-  window.close();
+const openBookmark = createOpener({
+  tabs: chrome.tabs,
+  storage: chrome.storage.local,
+  close: () => window.close(),
+});
+
+function open(bookmark, inNewTab) {
+  openBookmark({ bookmark, inNewTab, picks });
 }
+
+// Reading the live tree costs the same as a stored copy and is never stale.
+const loaded = Promise.all([
+  chrome.bookmarks.getTree(),
+  chrome.storage.local.get("picks"),
+]).then(([tree, stored]) => {
+  bookmarks = flattenBookmarks(tree);
+  picks = stored.picks ?? {};
+  render();
+});
+// Older versions kept a bookmark index in storage; free that space.
+chrome.storage.local.remove("bookmarks");
 
 queryInput.addEventListener("input", render);
 
 queryInput.addEventListener("keydown", (event) => {
-  const isDown = event.key === "ArrowDown" || (event.ctrlKey && event.key === "n");
-  const isUp = event.key === "ArrowUp" || (event.ctrlKey && event.key === "p");
-  if (isDown || isUp) {
-    event.preventDefault();
-    if (results.length === 0) return;
-    select((selected + (isDown ? 1 : -1) + results.length) % results.length);
-  } else if (event.key === "Enter" && results[selected]) {
-    event.preventDefault();
-    open(results[selected], event.shiftKey || event.metaKey || event.ctrlKey);
+  const action = keyAction(event);
+  if (!action) return;
+  event.preventDefault();
+  if (action === "open") {
+    const inNewTab = opensInNewTab(event);
+    // A fast Enter can come before the bookmarks load; it opens the top result once they do.
+    loaded.then(() => results[selected] && open(results[selected], inNewTab));
+  } else if (results.length > 0) {
+    select((selected + (action === "down" ? 1 : -1) + results.length) % results.length);
   }
 });
 
-resultList.addEventListener("click", (event) => {
+function openRow(event) {
   const row = event.target.closest("li");
   if (!row) return;
-  open(results[Number(row.dataset.index)], event.shiftKey || event.metaKey || event.ctrlKey);
-});
+  open(results[Number(row.dataset.index)], opensInNewTab(event));
+}
 
-render();
+resultList.addEventListener("click", openRow);
+resultList.addEventListener("auxclick", (event) => event.button === 1 && openRow(event));
