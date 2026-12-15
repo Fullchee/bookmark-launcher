@@ -6,15 +6,8 @@ const RESULT_LIMIT = 50;
 const queryInput = document.getElementById("query");
 const resultList = document.getElementById("results");
 
-// Reading the live tree costs the same as a stored copy and is never stale.
-const [tree, { picks = {} }] = await Promise.all([
-  chrome.bookmarks.getTree(),
-  chrome.storage.local.get("picks"),
-]);
-const bookmarks = flattenBookmarks(tree);
-// Older versions kept a bookmark index in storage; free that space.
-chrome.storage.local.remove("bookmarks");
-
+let bookmarks = [];
+let picks = {};
 let results = [];
 let selected = 0;
 
@@ -64,6 +57,18 @@ async function open(bookmark, inNewTab) {
   window.close();
 }
 
+// Reading the live tree costs the same as a stored copy and is never stale.
+const loaded = Promise.all([
+  chrome.bookmarks.getTree(),
+  chrome.storage.local.get("picks"),
+]).then(([tree, stored]) => {
+  bookmarks = flattenBookmarks(tree);
+  picks = stored.picks ?? {};
+  render();
+});
+// Older versions kept a bookmark index in storage; free that space.
+chrome.storage.local.remove("bookmarks");
+
 queryInput.addEventListener("input", render);
 
 queryInput.addEventListener("keydown", (event) => {
@@ -73,9 +78,11 @@ queryInput.addEventListener("keydown", (event) => {
     event.preventDefault();
     if (results.length === 0) return;
     select((selected + (isDown ? 1 : -1) + results.length) % results.length);
-  } else if (event.key === "Enter" && results[selected]) {
+  } else if (event.key === "Enter") {
     event.preventDefault();
-    open(results[selected], event.shiftKey || event.metaKey || event.ctrlKey);
+    const inNewTab = event.shiftKey || event.metaKey || event.ctrlKey;
+    // A fast Enter can come before the bookmarks load; it opens the top result once they do.
+    loaded.then(() => results[selected] && open(results[selected], inNewTab));
   }
 });
 
@@ -84,5 +91,3 @@ resultList.addEventListener("click", (event) => {
   if (!row) return;
   open(results[Number(row.dataset.index)], event.shiftKey || event.metaKey || event.ctrlKey);
 });
-
-render();
