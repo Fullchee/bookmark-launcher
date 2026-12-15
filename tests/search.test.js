@@ -105,6 +105,13 @@ describe("flattenBookmarks", () => {
     expect(bookmarks[0].displayUrl).toBe("developer.mozilla.org");
   });
 
+  test("does not match a query hidden deep inside a long data: URL", () => {
+    const bookmarks = bookmarksFrom(
+      bookmarkNode({ id: "1", title: "Image", url: `data:image/png;base64,${"A".repeat(500)}zq` }),
+    );
+    expect(titles(bookmarks, "zq")).toEqual([]);
+  });
+
   test("hides the scheme and www in the display URL", () => {
     const bookmarks = bookmarksFrom(bookmarkNode({ id: "1", title: "Example", url: "https://www.example.com/docs/" }));
     expect(bookmarks[0].displayUrl).toBe("example.com/docs");
