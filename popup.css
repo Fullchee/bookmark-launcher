@@ -41,16 +41,20 @@ body {
   outline: none;
 }
 
+/* A fixed height keeps Chrome from resizing the popup as the result count changes. */
 #results {
-  max-height: 480px;
+  height: 480px;
   margin: 0;
   padding: 4px 0;
   overflow-y: auto;
   list-style: none;
 }
 
-#results:empty {
-  display: none;
+#query:not(:placeholder-shown) + #results:empty::before {
+  content: "No matches";
+  display: block;
+  padding: 6px 14px;
+  color: var(--muted);
 }
 
 #results li {
