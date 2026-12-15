@@ -26,6 +26,14 @@ Bookmarklets (`javascript:` bookmarks) do not appear, because Chrome does not le
 
 ## Install
 
+Run the setup wizard in a terminal. It copies this folder path to your clipboard, opens `chrome://extensions`, and lists the clicks.
+
+```sh
+./scripts/setup.sh
+```
+
+To install by hand, do these steps:
+
 1. Open `chrome://extensions`.
 2. Turn on Developer mode.
 3. Click Load unpacked, then select this folder.
