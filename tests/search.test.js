@@ -105,11 +105,19 @@ describe("flattenBookmarks", () => {
     expect(bookmarks[0].displayUrl).toBe("developer.mozilla.org");
   });
 
-  test("does not match a query hidden deep inside a long data: URL", () => {
+  test("does not match short queries against a data: URL's base64 payload", () => {
+    const payload = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==".repeat(20);
+    const bookmarks = bookmarksFrom(bookmarkNode({ id: "1", title: "Image", url: `data:image/png;base64,${payload}` }));
+    expect(bookmarks[0].displayUrl).toBe("data:image/png;base64");
+    expect(titles(bookmarks, "gh")).toEqual([]);
+    expect(titles(bookmarks, "api")).toEqual([]);
+  });
+
+  test("matches text deep inside a long http URL", () => {
     const bookmarks = bookmarksFrom(
-      bookmarkNode({ id: "1", title: "Image", url: `data:image/png;base64,${"A".repeat(500)}zq` }),
+      bookmarkNode({ id: "1", title: "Doc", url: `https://docs.example.com/${"a".repeat(300)}?q=zqx` }),
     );
-    expect(titles(bookmarks, "zq")).toEqual([]);
+    expect(titles(bookmarks, "zqx")).toEqual(["Doc"]);
   });
 
   test("hides the scheme and www in the display URL", () => {
