@@ -1,5 +1,5 @@
 import { flattenBookmarks } from "/lib/bookmark-index.js";
-import { keyAction } from "/lib/keys.js";
+import { keyAction, opensInNewTab } from "/lib/keys.js";
 import { createOpener } from "/lib/open-bookmark.js";
 import { rank } from "/lib/search.js";
 
@@ -77,7 +77,7 @@ queryInput.addEventListener("keydown", (event) => {
   if (!action) return;
   event.preventDefault();
   if (action === "open") {
-    const inNewTab = event.shiftKey || event.metaKey || event.ctrlKey;
+    const inNewTab = opensInNewTab(event);
     // A fast Enter can come before the bookmarks load; it opens the top result once they do.
     loaded.then(() => results[selected] && open(results[selected], inNewTab));
   } else if (results.length > 0) {
@@ -85,8 +85,11 @@ queryInput.addEventListener("keydown", (event) => {
   }
 });
 
-resultList.addEventListener("click", (event) => {
+function openRow(event) {
   const row = event.target.closest("li");
   if (!row) return;
-  open(results[Number(row.dataset.index)], event.shiftKey || event.metaKey || event.ctrlKey);
-});
+  open(results[Number(row.dataset.index)], opensInNewTab(event));
+}
+
+resultList.addEventListener("click", openRow);
+resultList.addEventListener("auxclick", (event) => event.button === 1 && openRow(event));

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { flattenBookmarks } from "../lib/bookmark-index.js";
-import { keyAction } from "../lib/keys.js";
+import { keyAction, opensInNewTab } from "../lib/keys.js";
 import { createOpener } from "../lib/open-bookmark.js";
 import { frecency, fuzzyScore, rank, recordPick } from "../lib/search.js";
 
@@ -160,5 +160,15 @@ describe("keyAction", () => {
   test("opens on Enter and leaves letters to the input", () => {
     expect(key("Enter")).toBe("open");
     expect(key("n")).toBeNull();
+  });
+});
+
+describe("opensInNewTab", () => {
+  test("opens a middle click in a new tab", () => {
+    expect(opensInNewTab({ button: 1, shiftKey: false, metaKey: false, ctrlKey: false })).toBe(true);
+  });
+
+  test("opens a plain left click in the current tab", () => {
+    expect(opensInNewTab({ button: 0, shiftKey: false, metaKey: false, ctrlKey: false })).toBe(false);
   });
 });
