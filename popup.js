@@ -1,4 +1,4 @@
-import { rebuildIndex } from "/lib/bookmark-index.js";
+import { flattenBookmarks } from "/lib/bookmark-index.js";
 import { rank, recordPick } from "/lib/search.js";
 
 const RESULT_LIMIT = 50;
@@ -6,9 +6,14 @@ const RESULT_LIMIT = 50;
 const queryInput = document.getElementById("query");
 const resultList = document.getElementById("results");
 
-const stored = await chrome.storage.local.get(["bookmarks", "picks"]);
-const bookmarks = stored.bookmarks ?? (await rebuildIndex());
-const picks = stored.picks ?? {};
+// Reading the live tree costs the same as a stored copy and is never stale.
+const [tree, { picks = {} }] = await Promise.all([
+  chrome.bookmarks.getTree(),
+  chrome.storage.local.get("picks"),
+]);
+const bookmarks = flattenBookmarks(tree);
+// Older versions kept a bookmark index in storage; free that space.
+chrome.storage.local.remove("bookmarks");
 
 let results = [];
 let selected = 0;
