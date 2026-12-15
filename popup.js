@@ -1,5 +1,6 @@
 import { flattenBookmarks } from "/lib/bookmark-index.js";
-import { rank, recordPick } from "/lib/search.js";
+import { createOpener } from "/lib/open-bookmark.js";
+import { rank } from "/lib/search.js";
 
 const RESULT_LIMIT = 50;
 
@@ -46,15 +47,14 @@ function render() {
   select(0);
 }
 
-async function open(bookmark, inNewTab) {
-  const now = Date.now();
-  await Promise.all([
-    chrome.storage.local.set({ picks: recordPick(picks, bookmark.url, now) }),
-    inNewTab
-      ? chrome.tabs.create({ url: bookmark.url })
-      : chrome.tabs.update({ url: bookmark.url }),
-  ]);
-  window.close();
+const openBookmark = createOpener({
+  tabs: chrome.tabs,
+  storage: chrome.storage.local,
+  close: () => window.close(),
+});
+
+function open(bookmark, inNewTab) {
+  openBookmark({ bookmark, inNewTab, picks });
 }
 
 // Reading the live tree costs the same as a stored copy and is never stale.

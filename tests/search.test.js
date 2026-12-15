@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { flattenBookmarks } from "../lib/bookmark-index.js";
+import { createOpener } from "../lib/open-bookmark.js";
 import { frecency, fuzzyScore, rank, recordPick } from "../lib/search.js";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -106,5 +107,40 @@ describe("flattenBookmarks", () => {
   test("hides the scheme and www in the display URL", () => {
     const bookmarks = bookmarksFrom(bookmarkNode({ id: "1", title: "Example", url: "https://www.example.com/docs/" }));
     expect(bookmarks[0].displayUrl).toBe("example.com/docs");
+  });
+});
+
+describe("createOpener", () => {
+  function fakeChrome({ navigate = async () => {} } = {}) {
+    const calls = { created: [], updated: [], closed: 0 };
+    const opener = createOpener({
+      tabs: {
+        create: async (tab) => calls.created.push(tab.url),
+        update: async (tab) => {
+          calls.updated.push(tab.url);
+          await navigate();
+        },
+      },
+      storage: { set: async () => {} },
+      close: () => calls.closed++,
+    });
+    return { calls, opener };
+  }
+
+  const bookmark = { url: "https://example.com/" };
+
+  test("opens one tab when called twice before the popup closes", async () => {
+    const { calls, opener } = fakeChrome();
+    await Promise.all([
+      opener({ bookmark, inNewTab: true, picks: {} }),
+      opener({ bookmark, inNewTab: true, picks: {} }),
+    ]);
+    expect(calls.created).toEqual(["https://example.com/"]);
+  });
+
+  test("closes the popup even when navigation fails", async () => {
+    const { calls, opener } = fakeChrome({ navigate: () => Promise.reject(new Error("blocked")) });
+    await opener({ bookmark, inNewTab: false, picks: {} });
+    expect(calls.closed).toBe(1);
   });
 });
