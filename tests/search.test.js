@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { flattenBookmarks } from "../lib/bookmark-index.js";
+import { keyAction } from "../lib/keys.js";
 import { createOpener } from "../lib/open-bookmark.js";
 import { frecency, fuzzyScore, rank, recordPick } from "../lib/search.js";
 
@@ -142,5 +143,22 @@ describe("createOpener", () => {
     const { calls, opener } = fakeChrome({ navigate: () => Promise.reject(new Error("blocked")) });
     await opener({ bookmark, inNewTab: false, picks: {} });
     expect(calls.closed).toBe(1);
+  });
+});
+
+describe("keyAction", () => {
+  const key = (key, extra = {}) => keyAction({ key, ctrlKey: false, isComposing: false, ...extra });
+
+  test("leaves Enter to the IME while it is composing", () => {
+    expect(key("Enter", { isComposing: true })).toBeNull();
+  });
+
+  test("moves down with Ctrl+N when Caps Lock is on", () => {
+    expect(key("N", { ctrlKey: true })).toBe("down");
+  });
+
+  test("opens on Enter and leaves letters to the input", () => {
+    expect(key("Enter")).toBe("open");
+    expect(key("n")).toBeNull();
   });
 });

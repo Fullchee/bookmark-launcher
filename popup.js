@@ -1,4 +1,5 @@
 import { flattenBookmarks } from "/lib/bookmark-index.js";
+import { keyAction } from "/lib/keys.js";
 import { createOpener } from "/lib/open-bookmark.js";
 import { rank } from "/lib/search.js";
 
@@ -72,17 +73,15 @@ chrome.storage.local.remove("bookmarks");
 queryInput.addEventListener("input", render);
 
 queryInput.addEventListener("keydown", (event) => {
-  const isDown = event.key === "ArrowDown" || (event.ctrlKey && event.key === "n");
-  const isUp = event.key === "ArrowUp" || (event.ctrlKey && event.key === "p");
-  if (isDown || isUp) {
-    event.preventDefault();
-    if (results.length === 0) return;
-    select((selected + (isDown ? 1 : -1) + results.length) % results.length);
-  } else if (event.key === "Enter") {
-    event.preventDefault();
+  const action = keyAction(event);
+  if (!action) return;
+  event.preventDefault();
+  if (action === "open") {
     const inNewTab = event.shiftKey || event.metaKey || event.ctrlKey;
     // A fast Enter can come before the bookmarks load; it opens the top result once they do.
     loaded.then(() => results[selected] && open(results[selected], inNewTab));
+  } else if (results.length > 0) {
+    select((selected + (action === "down" ? 1 : -1) + results.length) % results.length);
   }
 });
 
