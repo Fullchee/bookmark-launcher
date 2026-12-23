@@ -1,6 +1,6 @@
 # Chrome Web Store listing: Bookmark Launcher
 
-Last updated: 2026-12-08
+Last updated: 2026-12-22
 
 Copy each answer into the matching field of the [Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 
@@ -54,7 +54,7 @@ Report problems at https://github.com/Fullchee/bookmark-launcher/issues
 | --- | --- |
 | Single purpose | Search your bookmarks by keyboard and open one in the current tab or a new tab. |
 | `bookmarks` justification | Reads the titles and addresses of the user's bookmarks so the user can search them and open the result. The extension never changes or deletes bookmarks. |
-| `storage` justification | Saves a copy of the bookmark list so the search box opens instantly. Saves how often the user opened each bookmark so frequent bookmarks rank first. All data stays in local storage on the device. |
+| `storage` justification | Saves the addresses of the bookmarks the user opens, with how often and how recently, so frequent bookmarks rank first. All data stays in local storage on the device. |
 | Remote code | No, I am not using remote code. |
 | Privacy policy URL | https://fullchee.github.io/bookmark-launcher/privacy-policy |
 

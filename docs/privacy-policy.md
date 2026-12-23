@@ -4,7 +4,7 @@ title: Bookmark Launcher privacy policy
 
 # Bookmark Launcher privacy policy
 
-Last updated: 2026-12-08
+Last updated: 2026-12-22
 
 Bookmark Launcher does not collect, send or sell any data. Everything it uses stays in your Chrome profile on your device.
 
@@ -14,10 +14,7 @@ The extension reads your Chrome bookmarks so that you can search them. It reads 
 
 ## What the extension stores
 
-The extension stores two things in Chrome's local extension storage on your device:
-
-- A copy of your bookmark list, so that the search box opens fast.
-- A count of how often and how recently you opened each bookmark from the search box, so that your most-used bookmarks appear first.
+The extension stores one thing in Chrome's local extension storage on your device: the address of each bookmark that you open from the search box, with how often and how recently you opened it. Your most-used bookmarks then appear first.
 
 This data never leaves your device. The extension makes no network requests, uses no analytics and shares nothing with anyone.
 
