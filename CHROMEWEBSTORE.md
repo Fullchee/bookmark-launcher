@@ -57,7 +57,7 @@ Report problems at https://github.com/Fullchee/bookmark-launcher/issues
 | `storage` justification | Saves the addresses of the bookmarks the user opens, with how often and how recently, so frequent bookmarks rank first. All data stays in local storage on the device. |
 | Privacy policy URL | https://fullchee.github.io/bookmark-launcher/privacy-policy |
 
-Data usage: leave every data-type box unchecked. The extension keeps all data on the device and transmits nothing, so it collects none of the listed types.
+Data usage: check Web history and leave the other boxes unchecked. The extension saves the addresses of opened bookmarks, and Google [requires disclosure](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq) even when data stays on the device.
 
 Check all three certifications:
 
