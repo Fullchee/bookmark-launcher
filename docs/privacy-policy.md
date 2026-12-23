@@ -6,7 +6,7 @@ title: Bookmark Launcher privacy policy
 
 Last updated: 2026-12-22
 
-Bookmark Launcher does not collect, send or sell any data. Everything it uses stays in your Chrome profile on your device.
+Bookmark Launcher saves a record of the bookmarks that you open with it, and keeps that record on your device. It does not send, share or sell any data.
 
 ## What the extension reads
 
