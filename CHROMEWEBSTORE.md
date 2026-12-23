@@ -14,7 +14,7 @@ Run `scripts/package.sh`. It writes `dist/bookmark-launcher-v<version>.zip`. Bum
 | --- | --- |
 | Name | Bookmark Launcher |
 | Short description | Fuzzy-search your bookmarks from the keyboard and open one in the current or a new tab. |
-| Category | Productivity |
+| Category | Tools (in the Productivity group) |
 | Language | English |
 | Store icon | `icons/icon-128.png` |
 | Screenshot | `store/screenshot-1.png` (1280×800) |
@@ -55,7 +55,6 @@ Report problems at https://github.com/Fullchee/bookmark-launcher/issues
 | Single purpose | Search your bookmarks by keyboard and open one in the current tab or a new tab. |
 | `bookmarks` justification | Reads the titles and addresses of the user's bookmarks so the user can search them and open the result. The extension never changes or deletes bookmarks. |
 | `storage` justification | Saves the addresses of the bookmarks the user opens, with how often and how recently, so frequent bookmarks rank first. All data stays in local storage on the device. |
-| Remote code | No, I am not using remote code. |
 | Privacy policy URL | https://fullchee.github.io/bookmark-launcher/privacy-policy |
 
 Data usage: leave every data-type box unchecked. The extension keeps all data on the device and transmits nothing, so it collects none of the listed types.
