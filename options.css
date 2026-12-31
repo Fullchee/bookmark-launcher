@@ -1,17 +1,23 @@
 :root {
   color-scheme: light dark;
-  --bg: #ffffff;
+  --bg-top: #ffffff;
+  --bg-bottom: #f6f6f8;
   --fg: #1d1d1f;
   --muted: #6e6e73;
+  --raised-top: #ffffff;
+  --raised-bottom: #f1f1f4;
   --border: #d2d2d7;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #202124;
+    --bg-top: #25262a;
+    --bg-bottom: #202124;
     --fg: #e8eaed;
     --muted: #9aa0a6;
-    --border: #3c4043;
+    --raised-top: #3a3c41;
+    --raised-bottom: #303237;
+    --border: #4a4d52;
   }
 }
 
@@ -19,7 +25,8 @@ body {
   min-width: 360px;
   margin: 0;
   padding: 16px;
-  background: var(--bg);
+  /* The solid colour covers any window area below the body, where the gradient would repeat. */
+  background: var(--bg-bottom) linear-gradient(var(--bg-top), var(--bg-bottom)) no-repeat;
   color: var(--fg);
   font: 13px system-ui, sans-serif;
 }
@@ -29,11 +36,27 @@ h1 {
   font-size: 16px;
 }
 
+kbd,
+button {
+  border: 1px solid var(--border);
+  background: linear-gradient(var(--raised-top), var(--raised-bottom));
+  color: inherit;
+  font: inherit;
+}
+
 kbd {
   padding: 2px 6px;
-  border: 1px solid var(--border);
   border-radius: 4px;
-  font: inherit;
+}
+
+button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:active {
+    background: var(--raised-bottom);
+  }
 }
 
 .hint {
