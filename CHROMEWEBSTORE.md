@@ -1,6 +1,6 @@
 # Chrome Web Store listing: Bookmark Launcher
 
-Last updated: 2026-12-22
+Last updated: 2026-12-31
 
 Copy each answer into the matching field of the [Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 
@@ -17,7 +17,8 @@ Run `scripts/package.sh`. It writes `dist/bookmark-launcher-v<version>.zip`. Bum
 | Category | Tools (in the Productivity group) |
 | Language | English |
 | Store icon | `icons/icon-128.png` |
-| Screenshot | `store/screenshot-1.png` (1280×800) |
+| Screenshot 1 (dark mode) | `store/screenshot-1.png` (1280×800) |
+| Screenshot 2 (light mode) | `store/screenshot-2.png` (1280×800) |
 | Small promo tile | `store/promo-small.png` (440×280, drawn in `store/promo-small.svg`) |
 | Homepage URL | https://github.com/Fullchee/bookmark-launcher |
 | Support URL | https://github.com/Fullchee/bookmark-launcher/issues |
