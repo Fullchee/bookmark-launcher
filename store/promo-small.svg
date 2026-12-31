@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280" font-family="system-ui, sans-serif">
+  <rect width="440" height="280" fill="#3b5bdb"/>
+  <g transform="translate(36 -6) scale(1.5)">
+    <path d="M0 0h62v112L31 93 0 112z" fill="#ffffff"/>
+    <circle cx="27.5" cy="47" r="15" fill="none" stroke="#3b5bdb" stroke-width="7.5"/>
+    <path d="M38 57.5l12 12" stroke="#3b5bdb" stroke-width="7.5" stroke-linecap="round"/>
+  </g>
+  <text x="164" y="84" fill="#ffffff" font-size="38" font-weight="700" letter-spacing="-0.8">Bookmark</text>
+  <text x="164" y="126" fill="#ffffff" font-size="38" font-weight="700" letter-spacing="-0.8">Launcher</text>
+  <rect x="36" y="188" width="368" height="56" rx="12" fill="#202124"/>
+  <text x="56" y="224" fill="#e8eaed" font-size="22">plan</text>
+  <rect x="98" y="204" width="2" height="25" fill="#e8eaed"/>
+  <rect x="318" y="201" width="70" height="30" rx="7" fill="#394457"/>
+  <text x="353" y="222" fill="#e8eaed" font-size="16" font-weight="600" text-anchor="middle">Enter</text>
+</svg>

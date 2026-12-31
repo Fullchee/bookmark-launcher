@@ -18,6 +18,7 @@ Run `scripts/package.sh`. It writes `dist/bookmark-launcher-v<version>.zip`. Bum
 | Language | English |
 | Store icon | `icons/icon-128.png` |
 | Screenshot | `store/screenshot-1.png` (1280×800) |
+| Small promo tile | `store/promo-small.png` (440×280, drawn in `store/promo-small.svg`) |
 | Homepage URL | https://github.com/Fullchee/bookmark-launcher |
 | Support URL | https://github.com/Fullchee/bookmark-launcher/issues |
 
